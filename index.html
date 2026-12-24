@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
+<script>let calm;try{calm=localStorage.motion}catch{}if(calm?calm=='on':!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:dark;--bg:#08090a;--ink:#f3f1ec;--soft:#a5a39d;--rule:#26282a;--red:#ff3420;--go:#2be08c;--warm:#ffe7cb;--pad:max(5vw,20px)}
@@ -39,7 +39,7 @@ h1{font-size:clamp(50px,12.6vw,236px);line-height:.84;letter-spacing:-.05em;font
 h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-block;will-change:font-variation-settings}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;margin-top:clamp(20px,3.4vh,36px)}
 .foot p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;max-width:32em}.foot b{font-weight:600}
-.ask{width:min(400px,100%);justify-self:end}.ask p{font-size:15px;color:#dedbd4;margin-bottom:12px;min-height:2.8em;display:flex;align-items:end}
+.ask{width:min(400px,100%);justify-self:end}#calm{display:block;margin:6px 0 -14px auto;padding:8px 0;border:0;background:none;color:#dedbd4;font:500 14px Archivo,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ask p{font-size:15px;color:#dedbd4;margin-bottom:12px;min-height:2.8em;display:flex;align-items:end}
 #hold{--h:0;position:relative;overflow:hidden;width:100%;justify-content:center;min-height:62px;border:0;background:var(--red);color:#160402;font-size:18px;font-weight:700;font-stretch:118%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #hold::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--h));transform-origin:0 0}#hold span{position:relative}
 #hold.ok{background:var(--go)}#hold.ok::before{opacity:0}
@@ -119,7 +119,7 @@ h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-b
 <div class="front">
 <h1 aria-label="Samarth Mathur"><span aria-hidden="true">Samarth</span><span aria-hidden="true">Mathur</span></h1>
 <div class="foot"><p><b>Staff Software Engineer at LegalZoom.</b><br> Production AI agents, MCP servers, RAG and evals, in Go and Python.</p>
-<div class="ask"><p id="log" role="status">Simulation: an AI agent wants to change production. The line stays red until a person says yes.</p><button class="btn" id="hold"><span>Hold to approve</span></button></div></div>
+<div class="ask"><p id="log" role="status">Simulation: an AI agent wants to change production. The line stays red until a person says yes.</p><button class="btn" id="hold"><span>Hold to approve</span></button><button id="calm">Turn motion off</button></div></div>
 </div>
 <p class="say"><span>I build AI systems that have to be right in production, and the distributed systems underneath them.</span></p>
 </div></header>
@@ -168,19 +168,19 @@ h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-b
 
 <script id="fs" type="x-shader">#version 300 es
 precision highp float;
-uniform vec2 R,B;uniform float T,V,W,S,F,K,C;out vec4 o;
+uniform vec2 R,B;uniform float T,P,V,W,S,F,K,C;out vec4 o;
 vec2 cv(float z){return B*z*z*.0022;}
 float hs(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 vec3 lc(float z){return mix(vec3(1.,.085,.03),vec3(1.,.8,.58),smoothstep(W+2.,W-2.,z))+vec3(.05,1.5,.6)*exp(-abs(z-W)*.22)*S;}
 float bx(float d,float w,float b){return smoothstep(w+b,w-min(b,w),d)*w/(w+b*.6);}
 vec3 wall(vec3 q,float d){
- vec2 p=q.xy-cv(q.z);float z=q.z+T,a=abs(atan(p.x,p.y)),px=d*d*.0011+V*.011;
+ vec2 p=q.xy-cv(q.z);float z=q.z+P,zf=q.z+T,a=abs(atan(p.x,p.y)),px=d*d*.0011+V*.011;
  float rd=abs(mod(z,5.)-2.5),ring=bx(rd,.075,px)*smoothstep(2.15,2.05,a);
- float strip=bx(abs(a-1.42),.016,.004+d*.0009)*mix(smoothstep(.2,.24,abs(fract(z/7.)-.5)),.6,clamp(V*.03,0.,1.));
+ float strip=bx(abs(a-1.42),.016,.004+d*.0009)*mix(smoothstep(.2,.24,abs(fract(z/7.)-.5)),.6,clamp(V*.08-.3,0.,1.));
  float seam=1.-.5*bx(abs(mod(z,1.25)-.6),.02,px)*step(px,.5)-.35*bx(abs(fract(a*2.5)-.5),.02,.02);
  float n=.8+.35*hs(floor(vec2(z/1.25,a*2.5)));
  float pool=exp(-rd*1.15)*.9+.1;pool=mix(pool,.26,clamp(V*.02,0.,.8));
- float an=atan(p.x,p.y)*22.,sk=pow(hs(vec2(floor(an),floor(z/26.+hs(vec2(floor(an),7.))))),9.)*smoothstep(.5,.1,abs(fract(an)-.5))*clamp(V*.03-.25,0.,1.6)*smoothstep(2.,9.,q.z);
+ float an=atan(p.x,p.y)*22.,sk=pow(hs(vec2(floor(an),floor(zf/26.+hs(vec2(floor(an),7.))))),9.)*smoothstep(.5,.1,abs(fract(an)-.5))*clamp(V*.03-.25,0.,1.6)*smoothstep(2.,9.,q.z);
  vec3 l=lc(q.z);return l*(sk*3.2+ring*5.5*mix(1.,mix(.3,1.,smoothstep(3.,16.,q.z)),clamp(V*.03,0.,1.))+strip*2.6+pool*.2*seam*n);
 }
 float hitW(vec3 ro,vec3 d){float a=0.,b=.5;vec2 k=B*.0022;for(int i=0;i<17;i++){vec2 c=ro.xy+d.xy*b-k*(b+ro.z)*(b+ro.z);if(dot(c,c)>3.24)break;a=b;b=b*1.4+.1;}
@@ -190,8 +190,8 @@ bool train(vec3 ro,vec3 rd,float tm,out vec3 c,out float t){
  t=root(B.x*.0022,rd.x-2.*B.x*.0022*ro.z,ro.x+.62-B.x*.0022*ro.z*ro.z);
  vec3 q=ro+rd*t;float y=q.y-cv(q.z).y,s=q.z-K;
  if(t>0.&&t<tm&&s>0.&&s<46.&&y<.72&&y>-1.02){
-  float u=mod(s,2.3),bl=.03+V*.004+.1,w=smoothstep(.25,.25+bl,u)*smoothstep(2.05,2.05-bl,u)*smoothstep(-.12,-.09,y)*smoothstep(.45,.42,y);
-  float gap=step(.12,mod(s,11.5));float id=hs(vec2(floor(s/2.3),3.));
+  float u=mod(s,4.6),bl=.03+V*.004+.1,w=smoothstep(.25,.25+bl,u)*smoothstep(4.35,4.35-bl,u)*smoothstep(-.12,-.09,y)*smoothstep(.45,.42,y);
+  float gap=step(.12,mod(s,13.8));float id=hs(vec2(floor(s/4.6),3.));
   float sh=.25+.75*smoothstep(-.9,.7,y);
   c=vec3(.075,.08,.085)*sh*gap*(.6+lc(q.z))+vec3(1.,.8,.55)*w*(.2+.34*id)*(.55+.45*smoothstep(0.,14.,q.z))*gap+vec3(1.,.09,.03)*bx(abs(y+.36),.035,.01)*.9*gap;return true;}
  t=(K-ro.z)/rd.z;q=ro+rd*t;vec2 p=q.xy-cv(q.z);
@@ -206,7 +206,7 @@ void main(){
  float tm=isf?fl:t;
  if(train(ro,rd,tm,c,tt))c=fogc(c,tt);
  else if(!isf)c=fogc(wall(ro+rd*t,t),t);
- else{q=ro+rd*fl;float x=q.x-cv(q.z).x,z=q.z+T,px=fl*.0016+.004;
+ else{q=ro+rd*fl;float x=q.x-cv(q.z).x,z=q.z+P,px=fl*.0016+.004;
   float r=min(abs(abs(x-.42)-.4),abs(abs(x+1.06)-.4)),rail=smoothstep(.028+px,.02,r);
   float slp=smoothstep(.18,.22,abs(fract(z*1.1)-.5));slp=mix(slp,.6,clamp(V*.05+fl*.03,0.,1.));
   vec2 g=vec2(sin(x*31.+z*5.)+sin(x*17.-z*9.),sin(z*11.+x*7.)+sin(z*4.3-x*13.))*.006*(1.-rail)/(1.+V*.15);
@@ -239,10 +239,10 @@ const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPre
 let U=null;
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
 const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(p);
-if(gl.getProgramParameter(p,gl.LINK_STATUS)){gl.useProgram(p);U={};for(const n of 'RBTVWSFKC')U[n]=gl.getUniformLocation(p,n)}else cv.style.visibility='visible'}
-let q=Math.min(devicePixelRatio||1,1.5),slow=0,T=0,V=3,W=-6,S=0,K=52,bx=0,by=0,hold=0,holding=false,done=0,last=0,py=scrollY,sv=0,hp=0;
+if(gl.getProgramParameter(p,gl.LINK_STATUS)){gl.useProgram(p);U={};for(const n of 'RBTPVWSFKC')U[n]=gl.getUniformLocation(p,n)}else cv.style.visibility='visible'}
+let q=Math.min(devicePixelRatio||1,1.5),slow=0,T=0,P=0,V=3,W=-6,S=0,K=52,bx=0,by=0,hold=0,holding=false,done=0,last=0,py=scrollY,sv=0,hp=0;
 const draw=C=>{if(!U)return;const w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
-gl.uniform2f(U.R,w,h);gl.uniform2f(U.B,bx,by);gl.uniform1f(U.T,T%700);gl.uniform1f(U.V,V);gl.uniform1f(U.W,W);gl.uniform1f(U.S,S);gl.uniform1f(U.F,.8+cl(V/60)*.85);gl.uniform1f(U.K,K);gl.uniform1f(U.C,C);gl.drawArrays(gl.TRIANGLES,0,3)};
+gl.uniform2f(U.R,w,h);gl.uniform2f(U.B,bx,by);gl.uniform1f(U.T,T%700);gl.uniform1f(U.P,P%700);gl.uniform1f(U.V,V);gl.uniform1f(U.W,W);gl.uniform1f(U.S,S);gl.uniform1f(U.F,.8+cl(V/60)*.85);gl.uniform1f(U.K,K);gl.uniform1f(U.C,C);gl.drawArrays(gl.TRIANGLES,0,3)};
 
 // ---- hold to approve ----
 const btn=$('hold'),lab=btn.firstChild,log=$('log');
@@ -251,6 +251,8 @@ setTimeout(()=>{done=0;btn.classList.remove('ok');lab.textContent='Hold to appro
 btn.addEventListener('pointerdown',e=>{if(done||e.button)return;if(!move)return approve();btn.setPointerCapture(e.pointerId);holding=true;lab.textContent='Keep holding'});
 for(const n of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(n,()=>{if(holding){holding=false;lab.textContent='Hold to approve'}});
 btn.addEventListener('click',e=>{if(!e.detail)approve()});btn.addEventListener('contextmenu',e=>e.preventDefault());
+
+$('calm').textContent=move?'Turn motion off':'Turn motion on';$('calm').onclick=()=>{try{localStorage.motion=move?'off':'on';location.reload()}catch{}};
 
 // ---- scroll scenes ----
 const nav=document.querySelector('nav'),say=document.querySelector('.say span'),front=document.querySelector('.front'),hero=$('top'),career=$('career'),train=document.querySelector('.train'),cars=$$('.car'),lamps=$$('.lamps'),end=document.querySelector('.end'),day=document.querySelector('.day');
@@ -266,10 +268,10 @@ if(Math.abs(scrollY-py)>2)nav.classList.toggle('up',scrollY>py&&scrollY>200);sv=
 if(!near(hero))return;if(hp<.3)type(now);
 if(holding){hold=cl(hold+real/1.15);if(hold>=1)approve()}else hold=Math.max(0,hold-dt*2.5);btn.style.setProperty('--h',hold);
 const e=done?(now-done)/1000:99,boost=e<4.6?ss(0,.5,e)*(1-ss(1.7,4.6,e)):0;
-const goal=mix(3.2,.4,hold)+boost*66+cl(sv*7,0,34)+ss(.25,1,hp)*10;V+=(goal-V)*Math.min(1,dt*5);T+=V*dt;
+const goal=mix(3.2,.4,hold)+boost*44+cl(sv*7,0,34)+ss(.25,1,hp)*10;V+=(goal-V)*Math.min(1,dt*5);T+=V*dt;P+=Math.min(V,10)*dt;
 W=done?-6+ss(0,1.7,e)*140:mix(W,-6,dt*1.3);S=e<2?Math.exp(-e*1.6):S*.9;
-const s=now/1000,j=hold*hold*.5;bx=mix(bx,Math.sin(s*.21)*.95+(mx>0?(mx/innerWidth-.5)*.7:0),.03)+(Math.random()-.5)*j*.12;by=mix(by,Math.sin(s*.16+1)*.4,.03)+(Math.random()-.5)*j*.12;
-K-=(15+V)*dt;if(K<-50)K=95+Math.random()*60;
+const s=now/1000,j=hold*hold*.2;bx=mix(bx,Math.sin(s*.21)*.95+(mx>0?(mx/innerWidth-.5)*.7:0),.03)+(Math.random()-.5)*j*.12;by=mix(by,Math.sin(s*.16+1)*.4,.03)+(Math.random()-.5)*j*.12;
+K-=(7+Math.min(V,3.2))*dt;if(K<-50)K=95+Math.random()*60;
 draw(s);slow=mix(slow,dt,.08);if(slow>.022&&q>.55&&now-born>1500){q*=.85;slow=.012}};
 if(move){requestAnimationFrame(frame);document.fonts.ready.then(measure);setTimeout(measure,1700);addEventListener('resize',measure)}else{K=14;draw(0)}
 
