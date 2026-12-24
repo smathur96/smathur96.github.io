@@ -1,3 +1,8 @@
 # Portfolio
 
-My personal site, a single static page with no build step. Open `index.html` to preview it.
+My personal site, static pages with no build step.
+
+- `index.html`, `style.css`, `dots.js`: the main design, drawn with dots
+- `dynamic/`: the earlier 3D train design, same content
+
+Preview with `python3 -m http.server` and open http://localhost:8000.
