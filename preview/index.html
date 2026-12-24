@@ -174,7 +174,7 @@ const agent=document.getElementById('agent'),fix=document.getElementById('fix'),
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let timers=[];
 const play=()=>{timers.forEach(clearTimeout);items.forEach(e=>e.classList.remove('in'));timers=items.map((e,i)=>setTimeout(()=>e.classList.add('in'),150+i*650))};
-const say={yes:['Fixed. 3 of 3 documents are ready.','The customer can download them now, because you approved it.'],no:['Sent back. Nothing was changed.','An engineer gets the case with all the findings.']};
+const say={yes:['Fixed. All 3 are ready.','The customer can download them. Approved by you.'],no:['Sent back, unchanged.','An engineer gets the case and the findings.']};
 fix.addEventListener('click',e=>{
  const a=e.target.dataset.a;if(!a)return;
  if(a=='again'){fix.style.minHeight='';fix.classList.remove('done');fix.innerHTML=first;if(!calm)play();return}
