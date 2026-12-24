@@ -5,89 +5,283 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Samarth Mathur</title>
 <meta name="description" content="Samarth Mathur is a Staff Software Engineer who builds production AI agents, MCP servers, RAG and LLM evals, and the distributed systems underneath them.">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#08090a">
 <meta property="og:title" content="Samarth Mathur, Staff Software Engineer">
 <meta property="og:description" content="Production AI agents, MCP, RAG and LLM evals, on distributed systems in Go and Python.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://smathur96.github.io/">
-<meta property="og:image" content="https://smathur96.github.io/og.jpg?v=2">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://smathur96.github.io/og.jpg?v=3">
 <link rel="canonical" href="https://smathur96.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<script>let calm;try{calm=localStorage.motion}catch{}if(calm?calm=='on':!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#08090a;--ink:#f3f1ec;--soft:#a5a39d;--rule:#26282a;--red:#ff3420;--go:#2be08c;--warm:#ffe7cb;--pad:max(5vw,20px)}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+h1,h2,h3{font-stretch:125%;font-weight:700;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,80px)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;gap:28px;padding:14px var(--pad);mix-blend-mode:difference;color:#fff;font-weight:500;font-size:15px}
+nav{transition:transform .35s}nav.up:not(:focus-within){transform:translateY(-110%)}nav a{text-decoration:none;padding:12px 0}nav a:first-child{margin-right:auto;font-weight:700;font-stretch:115%}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid currentColor;border-radius:4px;color:inherit;background:none;font:600 16px Archivo,Arial,sans-serif;font-stretch:108%;text-decoration:none;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.pin{position:relative;min-height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#5a120a,#08090a 60%)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#08090a99,transparent 48%),linear-gradient(#08090acc,transparent 22%,transparent 45%,#08090ae6)}
+.front{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(24px,4.5vh,48px)}
+h1{font-size:clamp(50px,12.6vw,236px);line-height:.84;letter-spacing:-.05em;font-weight:760;margin-left:-.04em}
+h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-block;will-change:font-variation-settings}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;margin-top:clamp(20px,3.4vh,36px)}
+.foot p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;max-width:32em}.foot b{font-weight:600}
+.ask{width:min(400px,100%);justify-self:end}.opts{display:flex;justify-content:flex-end;gap:22px;margin:6px 0 -14px}.opts a,#calm{padding:8px 0;border:0;background:none;color:#dedbd4;font:500 14px Archivo,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ask p{font-size:15px;color:#dedbd4;margin-bottom:12px;min-height:2.8em;display:flex;align-items:end}
+#hold{--h:0;position:relative;overflow:hidden;width:100%;justify-content:center;min-height:62px;border:0;background:var(--red);color:#160402;font-size:18px;font-weight:700;font-stretch:118%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--h));transform-origin:0 0}#hold span{position:relative}
+#hold.ok{background:var(--go)}#hold.ok::before{opacity:0}
+.say{font-stretch:118%;font-weight:600;font-size:clamp(29px,5.2vw,82px);line-height:1.06;letter-spacing:-.035em;padding:90px var(--pad)}
+.js .hero{height:175svh}.js .hero .pin{position:sticky;top:0;height:100svh}
+.js .say{position:absolute;inset:0;display:flex;align-items:center;padding:0 var(--pad);pointer-events:none}.js .say span{max-width:17em}.js .say i{font-style:normal;opacity:0}.say i{font-style:normal}
+
+.work{overflow-x:clip;padding:clamp(64px,7vw,110px) var(--pad) 10px}
+.work>p{color:var(--soft);font-size:clamp(17px,1.5vw,21px);max-width:34em;margin-top:22px}
+.dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);margin:0 .15em}
+.job{padding:clamp(40px,3.8vw,60px) 0;border-bottom:1px solid var(--rule)}.job:last-child{border:0}
+.job h3{font-size:clamp(31px,3.9vw,64px);line-height:1;max-width:12em}
+@media(min-width:821px){.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 5vw}.work .job div{grid-template-columns:minmax(0,1fr);margin-top:4px}.job .route{grid-column:1/-1}}
+.job div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 64px;margin-top:clamp(20px,2.6vw,36px)}
+.job p{font-size:clamp(17px,1.5vw,21px);max-width:36em}.job small{font-size:15px;color:var(--soft);line-height:1.7}
+.route{--g:80%;position:relative;display:flex;margin-top:clamp(30px,3.2vw,48px)}.route.m{--g:40%}.route.n{--g:80%}
+.route::before{content:"";position:absolute;left:0;width:calc(80% + 8px);top:7px;height:2px;background:linear-gradient(90deg,#55575a,#55575a)}
+.route li{flex:1;position:relative;padding:34px 14px 0 0;font-size:16px;line-height:1.35;color:#d3d0c9}
+.route li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #8b8d8f}
+.route .g{color:var(--ink);font-weight:700}.route .g::before{border-color:var(--red);background:var(--red);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--red),0 0 34px 6px #ff342088}
+.route::after{content:"";position:absolute;top:5px;left:-90px;width:90px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--warm));filter:drop-shadow(0 0 8px var(--warm));opacity:0}
+.route.on::after{animation:pulse 5s cubic-bezier(.5,0,.3,1) infinite}.route.on .g::before{animation:gate 5s infinite}.route.n.on::after{animation-name:free}
+@keyframes pulse{0%{left:-90px;opacity:0}6%{opacity:1}42%,64%{left:calc(var(--g) - 98px);opacity:1}84%{opacity:1}96%,100%{left:100%;opacity:0}}
+@keyframes free{0%{left:-90px;opacity:0}8%{opacity:1}60%{left:calc(80% - 60px);opacity:1}80%,100%{left:100%;opacity:0}}
+@keyframes gate{0%,58%{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--red),0 0 34px 6px #ff342088}64%,92%{background:var(--go);border-color:var(--go);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--go),0 0 44px 10px #2be08c88}}
+
+.career .pin{display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#08090a 0 20%,#121314 80%,#08090a)}
+.career h2{padding:96px var(--pad) 0;margin-bottom:auto}
+.lamps{position:absolute;left:0;top:30%;width:400%;height:3px;background:repeating-linear-gradient(90deg,transparent 0 260px,#ffe7cb 300px 460px,transparent 500px 760px);filter:blur(2px);opacity:.5}
+.lamps.b{top:36%;height:1px;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 120px,#ff3420 180px 260px,transparent 320px 520px)}
+.rail{overflow-x:auto;position:relative}.js .rail{overflow:visible}
+.train{display:flex;width:max-content;align-items:stretch;will-change:transform;padding-left:6vw}
+.car{position:relative;width:min(88vw,1120px);height:clamp(400px,62svh,600px);margin:0 7px 34px;padding:46px clamp(14px,2vw,30px) 62px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(14px,2vw,30px);border-radius:16px 16px 5px 5px;background:linear-gradient(#ffffff2e 0 1px,transparent 2px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(#54585c,#303336 14%,#1d1f21 40%,#292c2f 70%,#121315);box-shadow:inset 0 -44px 0 -8px #111214,inset 0 -48px 0 -8px var(--red)}
+.car::before,.car::after{content:"";position:absolute;bottom:-26px;width:clamp(90px,16%,180px);height:34px;background:radial-gradient(circle at 24% 50%,#717579 0 5px,#2b2e31 6px 14px,#4a4e52 15px 16px,transparent 17px),radial-gradient(circle at 76% 50%,#717579 0 5px,#2b2e31 6px 14px,#4a4e52 15px 16px,transparent 17px),linear-gradient(#17191a,#17191a) 50% 30%/86% 9px no-repeat}
+.car::before{left:7%}.car::after{right:7%}
+.door{position:relative;overflow:hidden;border-radius:7px;background:linear-gradient(#fbf6ec,#e6d8c4);color:#1a120a;display:grid;place-items:center;box-shadow:0 0 0 3px #101112}
+.door time{font-weight:700;font-stretch:112%;font-size:46px;letter-spacing:-.04em;line-height:1;text-align:center}.door time span{display:block;font-size:15px;font-weight:600;letter-spacing:0;margin-top:8px}
+.door i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#585c60,#33363a 30%,#44484c);border:1px solid #0d0e0f;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.door i::before{content:"";position:absolute;inset:12% 18% 42%;border-radius:5px;background:linear-gradient(150deg,#ffe7cbb0,#c98f5b80);box-shadow:inset 0 0 0 2px #0f1011}
+.door i:first-of-type{left:0}.door i:last-of-type{right:0}.door i,.open .door i:first-of-type{transform:translateX(-101%)}.door i:last-of-type,.open .door i:last-of-type{transform:translateX(101%)}
+.js .car:not(.open) .door i{transform:none}
+.win{border-radius:9px;padding:clamp(18px,2.6vw,38px);background:linear-gradient(112deg,transparent 0 58%,#ffffff70 58.2% 66%,transparent 66.2% 69%,#ffffff50 69.2% 71%,transparent 71.2%),linear-gradient(#fbf6ec,#e6d8c4);color:#1a120a;box-shadow:0 0 0 3px #101112,0 0 80px #fff1dc24;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.win h3{font-size:clamp(25px,3.5vw,50px)}.win h3 span{display:block;font-size:.5em;font-weight:600;letter-spacing:-.01em;margin-top:.5em}
+.win li{margin-top:9px;font-size:clamp(15.5px,1.35vw,19px);line-height:1.38}.win ul{margin-top:clamp(12px,2vw,24px)}.win time{display:none}
+.cab{position:relative;width:clamp(150px,20vw,270px);height:clamp(400px,62svh,600px);margin:0 0 34px;border-radius:78% 10px 5px 16px/86% 14px 5px 14px;background:linear-gradient(100deg,#85898d,#43474a 24%,#232527 70%,#303336);box-shadow:inset 0 -44px 0 -8px #111214,inset 0 -48px 0 -8px var(--red)}
+.cab::before{content:"";position:absolute;left:17%;top:15%;width:58%;height:37%;border-radius:80% 8px 8px 14px/90% 8px 8px 10px;background:linear-gradient(120deg,#0a0b0c 40%,#3b4045 52%,#0c0d0e 60%);box-shadow:0 0 0 2px #0c0d0e}
+.cab::after{content:"";position:absolute;left:3%;bottom:18%;width:34px;height:12px;border-radius:8px;background:#fff;box-shadow:0 0 22px 7px #fff3df,-70px 0 120px 46px #ffe7cb66}
+.steel{height:3px;background:linear-gradient(90deg,#66696c,#d9d6cf,#66696c);margin-bottom:clamp(20px,5svh,56px);box-shadow:0 14px 34px #ffe7cb22}
+.js .career{height:240svh}.js .career .pin{position:sticky;top:0;height:100svh}
+
+.kit{padding:clamp(56px,6vw,96px) var(--pad)}
+.row{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:12px 48px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}.kit h2{margin-bottom:clamp(28px,4vw,56px)}
+.row h3{display:flex;gap:3px;letter-spacing:0;font-size:25px;font-stretch:88%;font-weight:600}
+.row h3 i{font-style:normal;width:33px;height:46px;display:grid;place-items:center;border-radius:4px;background:linear-gradient(#26282b 0 49%,#050606 49% 51%,#1b1d1f 51%)}
+.row h3 i.f{animation:flap .11s linear infinite}@keyframes flap{from{transform:perspective(160px) rotateX(-55deg)}to{transform:none}}
+.row p{font-size:clamp(17px,1.5vw,21px);color:#d3d0c9}
+
+.end{position:relative;background:var(--bg)}#contact{position:absolute;top:calc(100% - 100svh)}
+.day{min-height:100svh;background:linear-gradient(#cfe0e8,#f3f1ec 46%);color:#0d0e0f;padding:110px var(--pad) 32px;display:flex;flex-direction:column}
+.day h2{font-size:clamp(52px,12.6vw,236px);letter-spacing:-.05em;line-height:.86;margin-top:auto}
+.day p{font-size:clamp(19px,2vw,28px);line-height:1.35;max-width:25em;margin:clamp(20px,3vw,40px) 0 28px}.day .f{background:#0d0e0f;color:#f3f1ec}
+.day footer{margin-top:clamp(36px,7vh,80px);font-size:15px;color:#4c4d4e}
+.js .end{height:145svh}.js .end .pin{position:sticky;top:0;height:100svh}.js .day{height:100%;clip-path:circle(var(--r,5vmin) at 50% 54%)}
+.mouth{display:none}.js .mouth{display:block;position:absolute;left:50%;top:54%;width:60vmin;height:60vmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(#f3f1ec,#cfe0e840 24%,transparent 66%)}
+
+@supports(animation-timeline:view()){.js .job h3{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes up{from{transform:translateX(9vw);opacity:.2}to{transform:none;opacity:1}}}
+@media(max-width:820px){.foot,.job div,.row{grid-template-columns:minmax(0,1fr)}.ask{width:100%;justify-self:stretch}.foot p br{display:none}
+.car{grid-template-columns:minmax(0,1fr);padding-top:26px;height:clamp(430px,66svh,560px)}.door{position:absolute;right:14px;top:26px;width:112px;height:112px;z-index:2}.door time{font-size:27px}.door time span{font-size:13px;font-stretch:95%;margin-top:4px}.win{justify-content:flex-end}body .win h3{padding-right:104px;margin-bottom:auto}.cab{height:clamp(430px,66svh,560px)}.career h2{padding-top:76px}}
+@media(max-width:640px){body{font-size:16px}nav{gap:18px}.row h3 i{width:27px;height:38px}.row h3{font-size:21px}
+.route{display:block}.route::before{left:7px;top:8px;width:2px;height:auto;bottom:18px}.route li{padding:0 0 22px 36px}.route li:last-child{padding-bottom:0}.route::after{display:none}}
+</style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
 <nav aria-label="Main"><a href="#top">Samarth Mathur</a><a href="#work">Work</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
 <main>
-<header class="hero" id="top"><div class="in">
-<h1>Samarth Mathur</h1>
-<div class="foot">
-<p><b>Staff Software Engineer at LegalZoom.</b> I build AI systems that have to be right in production, and the distributed systems underneath them.</p>
-<div class="tools"><span id="hint">Click anywhere to scatter the dots</span><button id="calm">Turn motion off</button><a href="dynamic/">See the dynamic version</a></div>
+<header class="hero" id="top"><div class="pin">
+<canvas id="gl" aria-hidden="true"></canvas><div class="shade"></div>
+<div class="front">
+<h1 aria-label="Samarth Mathur"><span aria-hidden="true">Samarth</span><span aria-hidden="true">Mathur</span></h1>
+<div class="foot"><p><b>Staff Software Engineer at LegalZoom.</b><br> Production AI agents, MCP servers, RAG and evals, in Go and Python.</p>
+<div class="ask"><p id="log" role="status">Simulation: an AI agent wants to change production. The line stays red until a person says yes.</p><button class="btn" id="hold"><span>Hold to approve</span></button><div class="opts"><button id="calm">Turn motion off</button></div></div></div>
 </div>
+<p class="say"><span>I build AI systems that have to be right in production, and the distributed systems underneath them.</span></p>
 </div></header>
 
-<section class="ch" id="work" data-k="doc"><div class="in">
-<h2>AI document reviewer</h2>
-<p>Reads a customer's estate plan and checks it field by field. I built the production backend in a week from a hackathon prototype, then improved accuracy one eval run at a time through launch.</p>
-<ol><li>Upload and OCR</li><li>LLM extracts fields</li><li>Rules score them</li><li>Confidence check</li><li class="g">Unsure? A person decides</li></ol>
-<small>Go, AWS Bedrock, OCR, PostgreSQL</small>
-</div></section>
+<section class="work" id="work">
+<h2>How the work runs</h2>
+<p>Each project is a line. At a red stop <span class="dot" role="img" aria-label="red dot"></span> the system waits for proof, or for a person.</p>
 
-<section class="ch blue" data-k="agent"><div class="in">
-<h2>Support agent on an MCP server</h2>
-<p>Engineers ask why something broke, and the agent investigates with real diagnostic tools. It fixes routine cases by itself. Tests enforce what it may never do alone.</p>
-<ol><li>Question in Slack</li><li>Agent picks tools</li><li>Diagnosis</li><li>Dry run of the fix</li><li class="g">Risky? A person approves</li></ol>
-<small>Go, Model Context Protocol, Claude, SSO</small>
-</div></section>
-
-<section class="ch blue" data-k="evals"><div class="in">
-<h2>LLM evaluation platform</h2>
-<p>A shared way to answer "is the new prompt or model really better?" It began inside one product, and other teams now use the same harness. It also shows when a cheaper model is just as good.</p>
-<ol><li>New prompt or model</li><li>Ground-truth set</li><li>Replay saved cases</li><li>LLM judge scores</li><li class="g">Ships only if it wins</li></ol>
-<small>TypeScript, Next.js, React, PostgreSQL</small>
-</div></section>
-
-<section class="ch dark" data-k="graph"><div class="in">
-<h2>Hybrid retrieval over a knowledge graph</h2>
-<p>Gives a Claude-powered Slack agent the right context. Vector search over a knowledge graph runs next to document search, and rank fusion merges the two.</p>
-<ol><li>Question</li><li>Graph and document search</li><li>Rank fusion</li><li>Remove duplicates</li><li class="g">Answer in thread</li></ol>
-<small>TypeScript, pgvector, HNSW, reciprocal rank fusion</small>
-</div></section>
-
-<section class="ch long dark" data-k="tangle,neat"><div class="in">
-<h2>Replacing a workflow engine, live</h2>
-<p>I led the move from a shared workflow engine to a purpose-built document orchestrator while customers kept ordering. Slow jobs that once took hours in benchmarks now take minutes.</p>
-<div class="pct" aria-hidden="true"><b id="pct">1%</b><span>of orders on the new engine, as you scroll</span></div>
-<ol><li>Shadow traffic</li><li>Load tests</li><li class="g">Outputs must match</li><li>1% of orders</li><li>100% of orders</li></ol>
-<small>Go, Kubernetes, LaunchDarkly, Datadog</small>
-</div></section>
-
-<section class="career blue" id="career"><h2>Career so far</h2>
-<article data-k="s3"><time>March 2025 to now</time><h3>Staff Software Engineer<span>LegalZoom</span></h3><ul><li>Production AI: agents, MCP, evals, retrieval and an LLM gateway with zero data retention</li><li>Leading a customer order migration with teams in India and the US</li><li>Mentoring engineers who now run root cause analyses themselves</li><li>Star of the Quarter 2026, nominated by peers</li></ul></article>
-<article data-k="s2"><time>2023 to March 2025</time><h3>Senior Software Engineer<span>LegalZoom</span></h3><ul><li>Built the core backend of a RAG assistant on Amazon Bedrock and Claude in 2024</li><li>Kafka-based account provisioning in Go, with batching and concurrency control</li><li>API authorization, distributed tracing, checkout and fulfillment work</li></ul></article>
-<article data-k="s1"><time>2021 to January 2023</time><h3>Senior Software Engineer<span>Cyware</span></h3><ul><li>Led platform engineering for CTIX, a threat intelligence product</li><li>Fixed PostgreSQL bottlenecks and built Prometheus-based observability</li><li>Built a load-testing tool that found 12 critical bottlenecks before launch</li></ul></article>
-<article data-k="s0"><time>2018 to August 2021</time><h3>Software Engineer<span>Sumo Logic</span></h3><ul><li>Joined as an intern and grew to Software Engineer 2</li><li>Soak testing, an in-house Selenium hub and end-to-end automation</li><li>Load generator in Go on AWS ECS that found 8 critical latency issues</li></ul></article>
+<article class="job"><h3>AI document reviewer</h3><div><p>Reads a customer's estate plan and checks it field by field. I built the production backend in a week from a hackathon prototype, then improved accuracy one eval run at a time through launch.</p><small>Go, AWS Bedrock, OCR, PostgreSQL</small></div>
+<ol class="route"><li>Upload and OCR</li><li>LLM extracts fields</li><li>Rules score them</li><li>Confidence check</li><li class="g">Unsure? A person decides</li></ol></article>
+<article class="job"><h3>Support agent on an MCP server</h3><div><p>Engineers ask why something broke, and the agent investigates with real diagnostic tools. It fixes routine cases by itself. Tests enforce what it may never do alone.</p><small>Go, Model Context Protocol, Claude, SSO</small></div>
+<ol class="route"><li>Question in Slack</li><li>Agent picks tools</li><li>Diagnosis</li><li>Dry run of the fix</li><li class="g">Risky? A person approves</li></ol></article>
+<article class="job"><h3>LLM evaluation platform</h3><div><p>A shared way to answer "is the new prompt or model really better?" It began inside one product, and other teams now use the same harness. It also shows when a cheaper model is just as good.</p><small>TypeScript, Next.js, React, PostgreSQL</small></div>
+<ol class="route"><li>New prompt or model</li><li>Ground-truth set</li><li>Replay saved cases</li><li>LLM judge scores</li><li class="g">Ships only if it wins</li></ol></article>
+<article class="job"><h3>Hybrid retrieval over a knowledge graph</h3><div><p>Gives a Claude-powered Slack agent the right context. Vector search over a knowledge graph runs next to document search, and rank fusion merges the two.</p><small>TypeScript, pgvector, HNSW, reciprocal rank fusion</small></div>
+<ol class="route n"><li>Question</li><li>Graph and document search</li><li>Rank fusion</li><li>Remove duplicates</li><li>Answer in thread</li></ol></article>
+<article class="job"><h3>Replacing a workflow engine, live</h3><div><p>I led the move from a shared workflow engine to a purpose-built document orchestrator while customers kept ordering. Slow jobs that once took hours in benchmarks now take minutes.</p><small>Go, Kubernetes, LaunchDarkly, Datadog</small></div>
+<ol class="route m"><li>Shadow traffic</li><li>Load tests</li><li class="g">Outputs must match</li><li>1% of orders</li><li>100% of orders</li></ol></article>
 </section>
 
-<section class="kit" data-k="lattice"><h2>What I work with</h2><dl>
-<div><dt>AI</dt><dd>Agents, MCP, RAG, LLM evals, LLM-as-a-judge, guardrails, Claude, AWS Bedrock, LangChain, Claude Code</dd></div>
-<div><dt>Languages</dt><dd>Go, Python, TypeScript, SQL, Kotlin</dd></div>
-<div><dt>Data</dt><dd>PostgreSQL, pgvector, Kafka, OpenSearch, Redis</dd></div>
-<div><dt>Cloud</dt><dd>AWS, Kubernetes, Docker, Argo CD, GitHub Actions</dd></div>
-<div><dt>Reliability</dt><dd>Datadog, Prometheus, Grafana, Locust, Playwright, Selenium</dd></div>
-<div><dt>Education</dt><dd>B.Tech in Computer Science, Jaypee Institute of Information Technology, Noida, 2018</dd></div>
-</dl></section>
-</main>
-
-<section class="end dark" id="contact" data-k="sea"><div class="in">
-<h2>Let's talk</h2>
-<p>I'm always happy to discuss agent reliability, evals, MCP or a migration that can't go wrong.</p>
-<div class="acts"><a href="mailto:samarth.sar@gmail.com">samarth.sar@gmail.com</a><a href="https://www.linkedin.com/in/samarth-mathur-9484a8137">LinkedIn</a></div>
-<footer>Samarth Mathur, Ghaziabad, India. Views and descriptions here are my own.</footer>
+<section class="career" id="career"><div class="pin">
+<div class="lamps"></div><div class="lamps b"></div>
+<h2>Career so far</h2>
+<div class="rail"><div class="train"><div class="cab"></div>
+<article class="car"><div class="door"><time>2025<span>March to now</span></time><i></i><i></i></div><div class="win"><h3>Staff Software Engineer<span>LegalZoom</span></h3><ul><li>Production AI: agents, MCP, evals, retrieval and an LLM gateway with zero data retention</li><li>Leading a customer order migration with teams in India and the US</li><li>Mentoring engineers who now run root cause analyses themselves</li><li>Star of the Quarter 2026, nominated by peers</li></ul></div></article>
+<article class="car"><div class="door"><time>2023<span>to March 2025</span></time><i></i><i></i></div><div class="win"><h3>Senior Software Engineer<span>LegalZoom</span></h3><ul><li>Built the core backend of a RAG assistant on Amazon Bedrock and Claude in 2024</li><li>Kafka-based account provisioning in Go, with batching and concurrency control</li><li>API authorization, distributed tracing, checkout and fulfillment work</li></ul></div></article>
+<article class="car"><div class="door"><time>2021<span>to January 2023</span></time><i></i><i></i></div><div class="win"><h3>Senior Software Engineer<span>Cyware</span></h3><ul><li>Led platform engineering for CTIX, a threat intelligence product</li><li>Fixed PostgreSQL bottlenecks and built Prometheus-based observability</li><li>Built a load-testing tool that found 12 critical bottlenecks before launch</li></ul></div></article>
+<article class="car"><div class="door"><time>2018<span>to August 2021</span></time><i></i><i></i></div><div class="win"><h3>Software Engineer<span>Sumo Logic</span></h3><ul><li>Joined as an intern and grew to Software Engineer 2</li><li>Soak testing, an in-house Selenium hub and end-to-end automation</li><li>Load generator in Go on AWS ECS that found 8 critical latency issues</li></ul></div></article>
+</div></div><div class="steel"></div>
 </div></section>
-<script src="dots.js"></script>
+
+<section class="kit"><h2>What I work with</h2>
+<div class="row"><h3>AI</h3><p>Agents, MCP, RAG, LLM evals, LLM-as-a-judge, guardrails, Claude, AWS Bedrock, LangChain, Claude Code</p></div>
+<div class="row"><h3>Languages</h3><p>Go, Python, TypeScript, SQL, Kotlin</p></div>
+<div class="row"><h3>Data</h3><p>PostgreSQL, pgvector, Kafka, OpenSearch, Redis</p></div>
+<div class="row"><h3>Cloud</h3><p>AWS, Kubernetes, Docker, Argo CD, GitHub Actions</p></div>
+<div class="row"><h3>Reliability</h3><p>Datadog, Prometheus, Grafana, Locust, Playwright, Selenium</p></div>
+<div class="row"><h3>Education</h3><p>B.Tech in Computer Science, Jaypee Institute of Information Technology, Noida, 2018</p></div>
+</section>
+</main>
+<section class="end"><span id="contact"></span><div class="pin"><div class="mouth"></div><div class="day">
+<h2>Let's talk</h2><p>I'm always happy to discuss agent reliability, evals, MCP or a migration that can't go wrong.</p>
+<div class="acts"><a class="btn f" href="mailto:samarth.sar@gmail.com">samarth.sar@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/samarth-mathur-9484a8137">LinkedIn</a></div>
+<footer>Samarth Mathur, Ghaziabad, India. Views and descriptions here are my own.</footer>
+</div></div></section>
+
+<script id="fs" type="x-shader">#version 300 es
+precision highp float;
+uniform vec2 R,B;uniform float T,P,V,W,S,F,K,C;out vec4 o;
+vec2 cv(float z){return B*z*z*.0022;}
+float hs(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+vec3 lc(float z){return mix(vec3(1.,.085,.03),vec3(1.,.8,.58),smoothstep(W+2.,W-2.,z))+vec3(.05,1.5,.6)*exp(-abs(z-W)*.22)*S;}
+float bx(float d,float w,float b){return smoothstep(w+b,w-min(b,w),d)*w/(w+b*.6);}
+vec3 wall(vec3 q,float d){
+ vec2 p=q.xy-cv(q.z);float z=q.z+P,zf=q.z+T,a=abs(atan(p.x,p.y)),px=d*d*.0011+V*.011;
+ float rd=abs(mod(z,5.)-2.5),ring=bx(rd,.075,px)*smoothstep(2.15,2.05,a);
+ float strip=bx(abs(a-1.42),.016,.004+d*.0009)*mix(smoothstep(.2,.24,abs(fract(z/7.)-.5)),.6,clamp(V*.08-.3,0.,1.));
+ float seam=1.-.5*bx(abs(mod(z,1.25)-.6),.02,px)*step(px,.5)-.35*bx(abs(fract(a*2.5)-.5),.02,.02);
+ float n=.8+.35*hs(floor(vec2(z/1.25,a*2.5)));
+ float pool=exp(-rd*1.15)*.9+.1;pool=mix(pool,.26,clamp(V*.02,0.,.8));
+ float an=atan(p.x,p.y)*22.,sk=pow(hs(vec2(floor(an),floor(zf/26.+hs(vec2(floor(an),7.))))),9.)*smoothstep(.5,.1,abs(fract(an)-.5))*clamp(V*.03-.25,0.,1.6)*smoothstep(2.,9.,q.z);
+ vec3 l=lc(q.z);return l*(sk*3.2+ring*5.5*mix(1.,mix(.3,1.,smoothstep(3.,16.,q.z)),clamp(V*.03,0.,1.))+strip*2.6+pool*.2*seam*n);
+}
+float hitW(vec3 ro,vec3 d){float a=0.,b=.5;vec2 k=B*.0022;for(int i=0;i<17;i++){vec2 c=ro.xy+d.xy*b-k*(b+ro.z)*(b+ro.z);if(dot(c,c)>3.24)break;a=b;b=b*1.4+.1;}
+ for(int i=0;i<9;i++){float m=(a+b)*.5;vec2 c=ro.xy+d.xy*m-k*(m+ro.z)*(m+ro.z);if(dot(c,c)>3.24)b=m;else a=m;}return (a+b)*.5;}
+float root(float k,float d,float h){float q=d*d+4.*k*h;return q<0.?-1.:2.*h/max(-d+sqrt(q),1e-5);}
+bool train(vec3 ro,vec3 rd,float tm,out vec3 c,out float t){
+ t=root(B.x*.0022,rd.x-2.*B.x*.0022*ro.z,ro.x+.62-B.x*.0022*ro.z*ro.z);
+ vec3 q=ro+rd*t;float y=q.y-cv(q.z).y,s=q.z-K;
+ if(t>0.&&t<tm&&s>0.&&s<46.&&y<.72&&y>-1.02){
+  float u=mod(s,4.6),bl=.03+V*.004+.1,w=smoothstep(.25,.25+bl,u)*smoothstep(4.35,4.35-bl,u)*smoothstep(-.12,-.09,y)*smoothstep(.45,.42,y);
+  float gap=step(.12,mod(s,13.8));float id=hs(vec2(floor(s/4.6),3.));
+  float sh=.25+.75*smoothstep(-.9,.7,y);
+  c=vec3(.075,.08,.085)*sh*gap*(.6+lc(q.z))+vec3(1.,.8,.55)*w*(.2+.34*id)*(.55+.45*smoothstep(0.,14.,q.z))*gap+vec3(1.,.09,.03)*bx(abs(y+.36),.035,.01)*.9*gap;return true;}
+ t=(K-ro.z)/rd.z;q=ro+rd*t;vec2 p=q.xy-cv(q.z);
+ if(K>.3&&t<tm&&p.x>-1.5&&p.x<-.62&&p.y<.72&&p.y>-1.02){vec2 e=vec2(abs(p.x+1.06)-.28,p.y+.5);
+  c=vec3(.03)+vec3(.05,.055,.06)*smoothstep(.0,.6,p.y)+vec3(1.,.95,.85)*(smoothstep(.09,.05,length(e))*9.+.03/(dot(e,e)*6.+.02));return true;}
+ return false;}
+vec3 fogc(vec3 c,float d){float f=exp(-d*.021);return c*f+lc(d)*.09*(1.-f);}
+void main(){
+ vec2 u=(gl_FragCoord.xy*2.-R)/min(R.y,R.x*1.35);u-=R.x>R.y?vec2(.42,.3):vec2(.12,.34);
+ vec3 ro=vec3(.42,.02,0.),rd=vec3(u*F,1.);
+ float t=hitW(ro,rd),fl=root(B.y*.0022,rd.y,ro.y+1.05),tt;vec3 c,q;bool isf=fl>0.&&fl<t;
+ float tm=isf?fl:t;
+ if(train(ro,rd,tm,c,tt))c=fogc(c,tt);
+ else if(!isf)c=fogc(wall(ro+rd*t,t),t);
+ else{q=ro+rd*fl;float x=q.x-cv(q.z).x,z=q.z+P,px=fl*.0016+.004;
+  float r=min(abs(abs(x-.42)-.4),abs(abs(x+1.06)-.4)),rail=smoothstep(.028+px,.02,r);
+  float slp=smoothstep(.18,.22,abs(fract(z*1.1)-.5));slp=mix(slp,.6,clamp(V*.05+fl*.03,0.,1.));
+  vec2 g=vec2(sin(x*31.+z*5.)+sin(x*17.-z*9.),sin(z*11.+x*7.)+sin(z*4.3-x*13.))*.006*(1.-rail)/(1.+V*.15);
+  vec3 r2=vec3(rd.x+g.x,abs(rd.y)+.004+abs(g.y),1.),q2=q+vec3(0,.012,0),rc;float t2=hitW(q2,r2),t3;
+  if(!train(q2,r2,t2,rc,t3))rc=wall(q2+r2*t2,fl+t2+9.);
+  float fr=mix(.2,.85,pow(1.-min(abs(rd.y),1.),5.));
+  float pl=exp(-abs(mod(z,5.)-2.5)*.8);
+  c=lc(q.z)*.03*(.4+slp)*(.5+pl)+rc*mix(fr*.55,.9,rail)+lc(q.z)*rail*.12;c=fogc(c,fl);}
+ vec2 hp=(vec2(-1.06,-.5)+cv(K)-ro.xy)/max(K,.4)/F;float hd=length(u-hp);
+ if(K>.4)c+=vec3(1.,.9,.75)*(.012/(hd*hd+.012*F))*smoothstep(90.,20.,K)*.16;
+ c*=1.+S*.5;c=1.-exp(-c*1.55);c=pow(c,vec3(.86));
+ vec2 v=gl_FragCoord.xy/R-.5;c*=1.-dot(v,v)*.75;c+=(hs(gl_FragCoord.xy+fract(C)*91.)-.5)*.035;
+ o=vec4(c,1);}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,move=root.classList.contains('js');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+
+// ---- letters react to the pointer ----
+const letters=$$('h1 span').flatMap(s=>{const t=s.textContent;s.textContent='';return [...t].map(ch=>{const i=document.createElement('i');i.textContent=ch;s.append(i);return{i,w:62,g:100,x:0,y:0}})});
+let mx=-1e4,my=-1e4,born=performance.now();
+const measure=()=>letters.forEach(l=>{const r=l.i.getBoundingClientRect();l.x=r.left+r.width/2;l.y=r.top+r.height/2+scrollY});
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){mx=e.clientX;my=e.clientY}},{passive:true});
+const type=now=>letters.forEach((l,n)=>{const on=ss(0,1,(now-born-120-n*55)/900),d=Math.hypot(l.x-mx,(l.y-scrollY-my)*1.2),k=mx<0?0:Math.exp(-((d/(innerWidth*.13))**2));
+const w=mix(62,mix(122,82,k),on),g=mix(100,mix(740,240,k),on);if(Math.abs(w-l.w)+Math.abs(g-l.g)<.15)return;l.w+=(w-l.w)*.16;l.g+=(g-l.g)*.16;l.i.style.fontVariationSettings=`"wdth" ${l.w.toFixed(1)},"wght" ${l.g.toFixed(0)}`});
+
+// ---- the tunnel ----
+const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+let U=null;
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(p);
+if(gl.getProgramParameter(p,gl.LINK_STATUS)){gl.useProgram(p);U={};for(const n of 'RBTPVWSFKC')U[n]=gl.getUniformLocation(p,n)}else cv.style.visibility='visible'}
+let q=Math.min(devicePixelRatio||1,1.5),slow=0,T=0,P=0,V=3,W=-6,S=0,K=52,bx=0,by=0,hold=0,holding=false,done=0,last=0,py=scrollY,sv=0,hp=0;
+const draw=C=>{if(!U)return;const w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+gl.uniform2f(U.R,w,h);gl.uniform2f(U.B,bx,by);gl.uniform1f(U.T,T%700);gl.uniform1f(U.P,P%700);gl.uniform1f(U.V,V);gl.uniform1f(U.W,W);gl.uniform1f(U.S,S);gl.uniform1f(U.F,.8+cl(V/60)*.85);gl.uniform1f(U.K,K);gl.uniform1f(U.C,C);gl.drawArrays(gl.TRIANGLES,0,3)};
+
+// ---- hold to approve ----
+const btn=$('hold'),lab=btn.firstChild,log=$('log');
+const approve=()=>{if(done)return;done=performance.now();holding=false;hold=0;btn.style.setProperty('--h',0);btn.classList.add('ok');lab.textContent='Approved';log.textContent='The change goes through, because you said yes. That is human in the loop.';if(!move){W=130;draw(0)}
+setTimeout(()=>{done=0;btn.classList.remove('ok');lab.textContent='Hold to approve';log.textContent='Another request is waiting. The line is red again until a person says yes.';if(!move){W=-6;draw(0)}},7000)};
+btn.addEventListener('pointerdown',e=>{if(done||e.button)return;if(!move)return approve();btn.setPointerCapture(e.pointerId);holding=true;lab.textContent='Keep holding'});
+for(const n of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(n,()=>{if(holding){holding=false;lab.textContent='Hold to approve'}});
+btn.addEventListener('click',e=>{if(!e.detail)approve()});btn.addEventListener('contextmenu',e=>e.preventDefault());
+
+$('calm').textContent=move?'Turn motion off':'Turn motion on';$('calm').onclick=()=>{try{localStorage.motion=move?'off':'on';location.reload()}catch{}};
+
+// ---- scroll scenes ----
+const nav=document.querySelector('nav'),say=document.querySelector('.say span'),front=document.querySelector('.front'),hero=$('top'),career=$('career'),train=document.querySelector('.train'),cars=$$('.car'),lamps=$$('.lamps'),end=document.querySelector('.end'),day=document.querySelector('.day');
+if(move)say.innerHTML=say.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');
+const words=[...say.children],prog=e=>{const r=e.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))},near=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+const scenes=()=>{hp=prog(hero);
+if(near(hero)){const f=ss(.04,.3,hp);front.style.opacity=1-f;front.style.transform=`scale(${1+f*.5})`;front.style.visibility=f>.98?'hidden':'visible';words.forEach((w,n)=>w.style.opacity=ss(0,.09,hp-.3-n/words.length*.42))}
+if(near(career)){const p=Math.min(1,prog(career)/.92),x=-p*(train.scrollWidth-innerWidth*.97);train.style.transform=`translate3d(${x}px,0,0)`;lamps[0].style.transform=`translate3d(${x*.45}px,0,0)`;lamps[1].style.transform=`translate3d(${x*.25}px,0,0)`;
+cars.forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('open',r.left<innerWidth*.52&&r.right>innerWidth*.3)})}
+if(near(end)){const p=prog(end);day.style.setProperty('--r',mix(4,130,p**2.2)+'vmax')}};
+const frame=now=>{requestAnimationFrame(frame);const real=Math.min(.4,(now-last)/1000||.016),dt=Math.min(.05,real);last=now;
+if(Math.abs(scrollY-py)>2)nav.classList.toggle('up',scrollY>py&&scrollY>200);sv=mix(sv,Math.abs(scrollY-py)/dt/innerHeight,.12);py=scrollY;scenes();
+if(!near(hero))return;if(hp<.3)type(now);
+if(holding){hold=cl(hold+real/1.15);if(hold>=1)approve()}else hold=Math.max(0,hold-dt*2.5);btn.style.setProperty('--h',hold);
+const e=done?(now-done)/1000:99,boost=e<4.6?ss(0,.5,e)*(1-ss(1.7,4.6,e)):0;
+const goal=mix(3.2,.4,hold)+boost*44+cl(sv*7,0,34)+ss(.25,1,hp)*10;V+=(goal-V)*Math.min(1,dt*5);T+=V*dt;P+=Math.min(V,10)*dt;
+W=done?-6+ss(0,1.7,e)*140:mix(W,-6,dt*1.3);S=e<2?Math.exp(-e*1.6):S*.9;
+const s=now/1000,j=hold*hold*.2;bx=mix(bx,Math.sin(s*.21)*.95+(mx>0?(mx/innerWidth-.5)*.7:0),.03)+(Math.random()-.5)*j*.12;by=mix(by,Math.sin(s*.16+1)*.4,.03)+(Math.random()-.5)*j*.12;
+K-=(7+Math.min(V,3.2))*dt;if(K<-50)K=95+Math.random()*60;
+draw(s);slow=mix(slow,dt,.08);if(slow>.022&&q>.55&&now-born>1500){q*=.85;slow=.012}};
+if(move){requestAnimationFrame(frame);document.fonts.ready.then(measure);setTimeout(measure,1700);addEventListener('resize',measure)}else{K=14;draw(0)}
+
+// ---- departure board and lines ----
+const abc='ABCDEFGHIKLMNORSTUY';
+$$('.row h3').forEach(h=>{const t=h.textContent.toUpperCase();h.setAttribute('aria-label',h.textContent);h.innerHTML=[...t].map(c=>`<i aria-hidden="true">${c}</i>`).join('')});
+const flip=h=>[...h.children].forEach((c,n)=>{const f=c.textContent;let k=7+n*3;c.classList.add('f');const id=setInterval(()=>{c.textContent=k-->0?abc[Math.random()*abc.length|0]:f;if(k<0){clearInterval(id);c.classList.remove('f')}},62)});
+if(move){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.matches('.route'))e.target.classList.toggle('on',e.isIntersecting);else if(e.isIntersecting){flip(e.target);io.unobserve(e.target)}}),{threshold:.6});$$('.route,.row h3').forEach(x=>io.observe(x))}
+}
+</script>
 </body>
 </html>

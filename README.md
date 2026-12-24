@@ -2,7 +2,7 @@
 
 My personal site, static pages with no build step.
 
-- `index.html`, `style.css`, `dots.js`: the main design, drawn with dots
-- `dynamic/`: the earlier 3D train design, same content
+- `index.html`: the page that opens first, currently the 3D train design
+- `dynamic/`: the same train design at its permanent address
 
 Preview with `python3 -m http.server` and open http://localhost:8000.
