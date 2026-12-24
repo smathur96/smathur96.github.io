@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samarth Mathur</title>
+<meta name="description" content="Samarth Mathur is a Staff Software Engineer who builds production AI agents, MCP servers, RAG and LLM evals, and the distributed systems underneath them.">
+<meta property="og:title" content="Samarth Mathur, Staff Software Engineer">
+<meta property="og:description" content="Production AI agents, MCP, RAG and LLM evals, on distributed systems in Go and Python.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smathur96.github.io/">
+<meta property="og:image" content="https://smathur96.github.io/og.png">
+<link rel="canonical" href="https://smathur96.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#160c22);--ink:light-dark(#2b1238,#f8edf4);--soft:light-dark(#5d4a68,#c9b6d0);--rule:light-dark(#e4d9e8,#3d2a4c);
+--sky1:light-dark(#8fd3ea,#1a0f33);--sky2:light-dark(#ffe0cc,#7a2c58);--sun:light-dark(#fff3b8,#ffd9a0);
+--far:light-dark(#d9c3d6,#4a2450);--mid:light-dark(#b48bb0,#371a41);--deck:light-dark(#5b2f66,#24112e);--deck2:light-dark(#9a6f9e,#4d2656);--ground:light-dark(#2b1238,#0e0716);
+--ai:light-dark(#c4145f,#ff7fb0);--plat:light-dark(#1557c0,#8ab6ff);--stop:#e5322d;--go:#19a463;--field:light-dark(#c4145f,#8e1248)}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}h3{font-size:23px;line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--plat);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}.in{max-width:1180px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,20px)}
+nav .in{display:flex;align-items:center;gap:8px 26px;min-height:56px}
+nav a{text-decoration:none;font-weight:600;padding:12px 0}nav a:first-child{margin-right:auto;font-weight:800}nav a:hover{color:var(--ai)}
+.hero{background:linear-gradient(var(--sky1),var(--sky2) 88%)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding:clamp(32px,5vw,60px) max(5vw,20px) 8px}
+.top>*{width:100%;max-width:640px}.top>:first-child{justify-self:end;max-width:660px}
+.role{font-size:21px;font-weight:600;margin:10px 0 14px}.lead{font-size:19px;max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:4px 22px 0;border-radius:23px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px Overpass,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.f{background:var(--ink);color:var(--bg)}.btn:hover{opacity:.86}.btn[disabled]{opacity:.4;cursor:default}
+.box{background:var(--bg);border-radius:14px;padding:22px 24px;max-width:460px}
+.box h2{font-size:21px;letter-spacing:0;line-height:1.25}.box p{margin-top:8px}.box .d{color:var(--soft);font-size:15px}
+.box .acts{margin-top:16px}.ok{background:#0f7d49;border-color:#0f7d49;color:#fff}
+.note{font-size:14px;min-height:3.2em}
+.scene{display:block;width:100%;height:clamp(300px,36vw,460px)}@media(min-width:861px){.scene{margin-top:-5vw}.top{position:relative}}
+#risk{transition:transform 2.6s cubic-bezier(.5,0,.8,.6)}
+#auto{animation:run 13s linear infinite}@keyframes run{from{transform:translateX(-420px)}to{transform:translateX(1320px)}}
+.sub{color:var(--soft);max-width:40em;margin-top:12px;font-size:18px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:20px 56px;padding:38px 0;border-top:1px solid var(--rule)}
+.job:first-of-type{margin-top:36px}.job p{margin-top:10px}.job small{display:block;margin-top:12px;font-size:15px;color:var(--soft)}
+.route{--c:var(--ai);display:flex;padding-top:8px}.p .route{--c:var(--plat)}
+.route li{flex:1;position:relative;padding:38px 10px 0 0;font-size:15.5px;line-height:1.35}
+.route li::before{content:"";position:absolute;z-index:1;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
+.route li::after{content:"";position:absolute;left:10px;right:-10px;top:10px;height:6px;background:var(--c)}.route li:last-child::after{display:none}
+.route .g{font-weight:800}.route .g::before{border-color:var(--stop);background:var(--stop);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--stop)}
+.key{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--stop);vertical-align:-1px;margin:0 3px}
+.career{background:light-dark(#f3eaf5,#20122e)}
+.line{margin-top:40px}.line>li{position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 76px;padding-bottom:46px}
+.line>li::before{content:"";position:absolute;left:234px;top:6px;bottom:-6px;width:8px;background:var(--c)}
+.line>li::after{content:"";position:absolute;left:224px;top:2px;width:28px;height:28px;border-radius:50%;background:light-dark(#fff,#20122e);border:7px solid var(--c)}
+.line>li:last-child::before{display:none}.line>li:last-child{padding-bottom:0}
+.line time{font-weight:600;color:var(--soft);text-align:right;padding-top:3px}
+.line ul{margin-top:10px;max-width:44em}.line ul li{padding-left:20px;position:relative;margin-top:7px}.line ul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px;margin-top:36px}.kit p{margin-top:8px;color:var(--soft)}.kit h3{font-size:20px}
+.end{background:var(--field);color:#fff}.end p{font-size:20px;max-width:34em;margin-top:14px}.end .btn{border-color:#fff;color:#fff}.end .f{background:#fff;color:#8e1248}
+.end footer{margin-top:64px;font-size:15px}
+@media(max-width:860px){.top,.job{grid-template-columns:minmax(0,1fr)}.top>:first-child{justify-self:start}.box{max-width:640px}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+.line>li{grid-template-columns:minmax(0,1fr);padding-left:48px}.line>li::before{left:10px}.line>li::after{left:0}.line time{text-align:left;padding-top:4px}}
+@media(max-width:600px){nav .in{gap:18px}nav a{font-size:15px}.kit{grid-template-columns:minmax(0,1fr)}
+.route{display:block}.route li{padding:0 0 18px 38px}.route li::before{top:0}.route li::after{left:7px;right:auto;top:10px;bottom:-10px;width:6px;height:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#auto{animation:none;transform:translateX(760px)}#risk{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="in"><a href="#top">Samarth Mathur</a><a href="#work">Work</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
+<main>
+<header class="hero" id="top">
+<div class="top">
+<div>
+<h1>Samarth Mathur</h1>
+<p class="role">Staff Software Engineer at LegalZoom</p>
+<p class="lead">I build AI systems that have to be right in production, and the distributed systems underneath them. Mostly agents, MCP servers, RAG and evals, in Go and Python.</p>
+<div class="acts"><a class="btn f" href="#work">See the work</a><a class="btn" href="https://www.linkedin.com/in/samarth-mathur-9484a8137">LinkedIn</a></div>
+</div>
+<section class="box" aria-label="Agent approval demo">
+<h2 id="ask">An agent wants to update 40 records in production</h2>
+<p class="d" id="dry">Dry run: 40 records would change, 0 errors.</p>
+<div class="acts"><button class="btn ok" id="yes">Approve</button><button class="btn" id="no">Send back</button></div>
+<p class="d note" id="log" role="status">Routine work runs by itself. Risky work waits at the signal for you. This is a simulation.</p>
+</section>
+</div>
+<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Two metro lines at dawn. A small train runs freely in the distance. A larger train waits at a signal.">
+<defs>
+<g id="car"><path d="M4 0H84a4 4 0 0 1 4 4V46H0V4a4 4 0 0 1 4-4Z" fill="#f7f3fa"/><path d="M0 34H88V46H0Z" fill="var(--tc)"/><path d="M4 0H84a4 4 0 0 1 4 4V6H0V4a4 4 0 0 1 4-4Z" fill="#fff"/><path d="M0 41H88V46H0Z" fill="#000" opacity=".22"/><g fill="#3a2350"><rect x="7" y="12" width="19" height="15" rx="2"/><rect x="62" y="12" width="19" height="15" rx="2"/></g><g fill="#cfc3d8"><rect x="32" y="9" width="11" height="32"/><rect x="45" y="9" width="11" height="32"/></g><g fill="#3a2350"><rect x="34" y="12" width="7" height="13" rx="1"/><rect x="47" y="12" width="7" height="13" rx="1"/></g><path d="M10 46h16v5H10zM62 46h16v5H62z" fill="#1d0d28"/></g>
+<g id="nose"><path d="M0 0H48C66 0 80 20 84 40V46H0Z" fill="#f7f3fa"/><path d="M0 34H82L84 40V46H0Z" fill="var(--tc)"/><path d="M0 41H84V46H0Z" fill="#000" opacity=".22"/><path d="M50 8C61 9 69 18 73 28H50Z" fill="#3a2350"/><rect x="7" y="12" width="19" height="15" rx="2" fill="#3a2350"/><rect x="31" y="9" width="12" height="32" fill="#cfc3d8"/><rect x="33" y="12" width="8" height="13" rx="1" fill="#3a2350"/><circle cx="76" cy="37" r="3" fill="#fff3b8"/><path d="M10 46h16v5H10zM52 46h16v5H52z" fill="#1d0d28"/></g>
+<g id="train"><use href="#car"/><use href="#car" x="91"/><use href="#nose" x="182"/></g>
+<path id="pier" d="M-34 0H34C20 8 13 16 13 30V120H-13V30C-13 16-20 8-34 0Z"/>
+</defs>
+<circle cx="865" cy="190" r="74" fill="var(--sun)"/>
+<path fill="var(--far)" d="M0 420V236h48v-34h38v34h40v-66h26v-18h10v18h24v66h60v-26c0-26 44-26 44 0v26h70v-52h52v30h58v-78h20l12-22 12 22h20v100h76v-34h60v-26h46v60h52v-20c0-38 72-38 72 0v20h58v-64h50v42h56v-74h34v74h60v-30h52v-30h60v250Z"/>
+<path fill="var(--mid)" d="M0 420V300c30-26 62-26 88 0h30v-40h62v40h54c22-24 58-24 82 0h52v-56h16v-20h8v20h34v56h96c28-28 66-28 92 0h60v-36h72v36h70c24-26 66-26 90 0h44v-52h58v52h60c26-24 56-24 82 0h60v120Z"/>
+<g fill="var(--deck2)"><rect y="262" width="1200" height="9"/><rect x="90" y="270" width="9" height="150"/><rect x="290" y="270" width="9" height="150"/><rect x="490" y="270" width="9" height="150"/><rect x="705" y="270" width="9" height="150"/><rect x="905" y="270" width="9" height="150"/><rect x="1105" y="270" width="9" height="150"/></g>
+<g id="auto" style="--tc:#1557c0"><use href="#train" transform="translate(0 232) scale(.6)"/></g>
+<g fill="var(--deck)"><rect y="343" width="1200" height="20"/><use href="#pier" x="60" y="362"/><use href="#pier" x="240" y="362"/><use href="#pier" x="420" y="362"/><use href="#pier" x="600" y="362"/><use href="#pier" x="780" y="362"/><use href="#pier" x="960" y="362"/><use href="#pier" x="1140" y="362"/></g>
+<rect y="341" width="1200" height="3" fill="#e9d8ea"/><rect y="357" width="1200" height="6" fill="#000" opacity=".25"/>
+<g id="risk" style="--tc:#c4145f"><use href="#train" transform="translate(398 290)"/></g>
+<g><rect x="715" y="222" width="7" height="121" fill="#2b1238"/><rect x="702" y="150" width="33" height="76" rx="16" fill="#2b1238"/><path d="M729 153c5 3 6 8 6 13v44c0 7-2 11-6 14Z" fill="#000" opacity=".3"/>
+<circle id="hr" cx="718" cy="170" r="24" fill="#e5322d" opacity=".3"/><circle id="hg" cx="718" cy="205" r="24" fill="#19c471" opacity="0"/>
+<circle id="r" cx="718" cy="170" r="11" fill="#ff3b34"/><circle id="g" cx="718" cy="205" r="11" fill="#4c3a57"/></g>
+<path fill="var(--ground)" d="M0 420V404c120-14 230-10 340-4s260 8 380-2 330-10 480 4v18Z"/>
+</svg>
+</header>
+
+<section class="band" id="work"><div class="in">
+<h2>How the work runs</h2>
+<p class="sub">Each project drawn as a line. A red stop <span class="key" role="img" aria-label="red dot"></span> is where the system has to wait for proof or for a person.</p>
+
+<article class="job"><div><h3>AI document reviewer</h3><p>Reads a customer's estate plan and checks it field by field. I built the production backend in a week from a hackathon prototype, then improved accuracy one eval run at a time through launch.</p><small>Go, AWS Bedrock, OCR, PostgreSQL</small></div>
+<ol class="route"><li>Upload and OCR</li><li>LLM extracts fields</li><li>Rules score them</li><li>Confidence check</li><li class="g">Unsure? A person decides</li></ol></article>
+
+<article class="job"><div><h3>Support agent on an MCP server</h3><p>Engineers ask why something broke, and the agent investigates with real diagnostic tools. It fixes routine cases by itself. Tests enforce what it may never do alone.</p><small>Go, Model Context Protocol, Claude, SSO</small></div>
+<ol class="route"><li>Question in Slack</li><li>Agent picks tools</li><li>Diagnosis</li><li>Dry run of the fix</li><li class="g">Risky? A person approves</li></ol></article>
+
+<article class="job"><div><h3>LLM evaluation platform</h3><p>A shared way to answer "is the new prompt or model really better?" It began inside one product, and other teams now use the same harness. It also shows when a cheaper model is just as good.</p><small>TypeScript, Next.js, React, PostgreSQL</small></div>
+<ol class="route"><li>New prompt or model</li><li>Ground-truth set</li><li>Replay saved cases</li><li>LLM judge scores</li><li class="g">Ships only if it wins</li></ol></article>
+
+<article class="job"><div><h3>Hybrid retrieval over a knowledge graph</h3><p>Gives a Claude-powered Slack agent the right context. Vector search over a knowledge graph runs next to document search, and rank fusion merges the two.</p><small>TypeScript, pgvector, HNSW, reciprocal rank fusion</small></div>
+<ol class="route"><li>Question</li><li>Graph and document search</li><li>Rank fusion</li><li>Remove duplicates</li><li>Answer in thread</li></ol></article>
+
+<article class="job p"><div><h3>Replacing a workflow engine, live</h3><p>I led the move from a shared workflow engine to a purpose-built document orchestrator while customers kept ordering. Slow jobs that once took hours in benchmarks now take minutes.</p><small>Go, Kubernetes, LaunchDarkly, Datadog</small></div>
+<ol class="route"><li>Shadow traffic</li><li>Load tests</li><li class="g">Outputs must match</li><li>1% of orders</li><li>100% of orders</li></ol></article>
+</div></section>
+
+<section class="band career" id="career"><div class="in">
+<h2>Career so far</h2>
+<ol class="line">
+<li style="--c:var(--ai)"><time>Mar 2025 to now</time><div><h3>Staff Software Engineer, LegalZoom</h3><ul><li>Production AI: agents, MCP, evals, retrieval and an LLM gateway with zero data retention</li><li>Leading a customer order migration with teams in India and the US</li><li>Mentoring engineers who now run root cause analyses themselves</li><li>Star of the Quarter 2026, nominated by peers</li></ul></div></li>
+<li style="--c:var(--ai)"><time>Feb 2023 to Mar 2025</time><div><h3>Senior Software Engineer, LegalZoom</h3><ul><li>Built the core backend of a RAG assistant on Amazon Bedrock and Claude in 2024</li><li>Kafka-based account provisioning in Go, with batching and concurrency control</li><li>API authorization, distributed tracing, checkout and fulfillment work</li></ul></div></li>
+<li style="--c:var(--plat)"><time>Aug 2021 to Jan 2023</time><div><h3>Senior Software Engineer, Cyware</h3><ul><li>Led platform engineering for CTIX, a threat intelligence product</li><li>Fixed PostgreSQL bottlenecks and built Prometheus-based observability</li><li>Built a load-testing tool that found 12 critical bottlenecks before launch</li></ul></div></li>
+<li style="--c:var(--plat)"><time>Feb 2018 to Aug 2021</time><div><h3>Software Engineer, Sumo Logic</h3><ul><li>Joined as an intern and grew to Software Engineer 2</li><li>Soak testing, an in-house Selenium hub and end-to-end automation</li><li>Load generator in Go on AWS ECS that found 8 critical latency issues</li></ul></div></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What I work with</h2>
+<div class="kit">
+<div><h3>AI</h3><p>Agents, MCP, RAG, LLM evals, LLM-as-a-judge, guardrails, Claude, AWS Bedrock, LangChain, Claude Code</p></div>
+<div><h3>Languages</h3><p>Go, Python, TypeScript, SQL, Kotlin</p></div>
+<div><h3>Data</h3><p>PostgreSQL, pgvector, Kafka, OpenSearch, Redis</p></div>
+<div><h3>Cloud</h3><p>AWS, Kubernetes, Docker, Argo CD, GitHub Actions</p></div>
+<div><h3>Reliability</h3><p>Datadog, Prometheus, Grafana, Locust, Playwright, Selenium</p></div>
+<div><h3>Education</h3><p>B.Tech in Computer Science, Jaypee Institute of Information Technology, Noida, 2018</p></div>
+</div>
+</div></section>
+</main>
+
+<section class="band end" id="contact"><div class="in">
+<h2>Let's talk</h2>
+<p>I'm always happy to discuss agent reliability, evals, MCP or a migration that can't go wrong.</p>
+<div class="acts"><a class="btn f" href="mailto:samarth.sar@gmail.com">samarth.sar@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/samarth-mathur-9484a8137">LinkedIn</a></div>
+<footer>Samarth Mathur, Ghaziabad, India. Views and descriptions here are my own.</footer>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const asks=[['An agent wants to update 40 records in production','Dry run: 40 records would change, 0 errors.'],['An agent wants to replay 12 failed jobs','Dry run: 11 would succeed, 1 is missing an address.'],['An agent wants to delete a duplicate file','Dry run: 1 file would go, and a newer copy exists.']];
+let n=0;
+const lamp=go=>{$('r').setAttribute('fill',go?'#4c3a57':'#ff3b34');$('g').setAttribute('fill',go?'#2fe08a':'#4c3a57');$('hr').setAttribute('opacity',go?0:.3);$('hg').setAttribute('opacity',go?.35:0)};
+const busy=b=>{$('yes').disabled=$('no').disabled=b};
+const move=(x,t)=>{const s=$('risk').style;s.transition=t&&!still?t:'none';s.transform=`translateX(${x}px)`};
+const act=ok=>{busy(true);lamp(ok);move(ok?1000:-900,'transform 2.6s cubic-bezier(.5,0,.8,.6)');
+$('log').textContent=ok?'Approved. The change goes ahead, with your name on it.':'Sent back. Nothing in production was touched.';
+setTimeout(()=>{lamp(false);n=(n+1)%asks.length;$('ask').textContent=asks[n][0];$('dry').textContent=asks[n][1];move(-900);$('risk').getBoundingClientRect();move(0,'transform 2.2s cubic-bezier(.2,.6,.3,1)');
+setTimeout(()=>busy(false),still?0:2200)},still?1600:3200)};
+$('yes').onclick=()=>act(true);$('no').onclick=()=>act(false);
+}
+</script>
+</body>
+</html>
